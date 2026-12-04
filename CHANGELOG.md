@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.35.0](https://github.com/alxhill/superline/compare/v0.34.2...v0.35.0) - 2026-12-04
+
+### Added
+
+- *(tailscale)* add a tailscale widget showing the machine name and connection status ([#239](https://github.com/alxhill/superline/pull/239))
+
+### Other
+
+- run macOS jobs on Namespace runners ([#237](https://github.com/alxhill/superline/pull/237))
+
 ## [0.34.2](https://github.com/alxhill/superline/compare/v0.34.1...v0.34.2) - 2026-11-17
 
 ### Fixed
