@@ -59,6 +59,7 @@
     "last_cmd_duration": { "time_icon": "" },
     "os": { "fg": 15, "bg": 64 },
     "local_ip": { "fg": 111 },
+    "tailscale": { "fg": 223, "bg": 237, "connected_fg": 142, "connecting_fg": 214, "disconnected_fg": 167, "needs_login_fg": 214 },
     "claude_model": { "fg": 229, "bg": 166, "effort_fg": 223, "effort_italic": true },
     "claude_context": { "fg": 229, "bg": 66, "threshold_bg": 167 },
     "claude_cost": { "fg": 235, "bg": 142 },

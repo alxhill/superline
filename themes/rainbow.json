@@ -72,6 +72,7 @@
     "local_ip": { "fg": "white", "bg": "dark_grey" },
     "battery": { "fg": "white", "bg": "warning_red" },
     "sudo": { "fg": "white", "bg": "nice_purple" },
+    "tailscale": { "fg": "white", "bg": "mid_grey" },
     "update": { "fg": "white", "bg": "nice_purple" },
     "error": { "fg": "white", "bg": "warning_red" },
     "unknown": { "fg": "white", "bg": "warning_red" },

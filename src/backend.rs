@@ -74,6 +74,7 @@ pub const KEYS: &[&str] = &[
     "python",
     "kubernetes",
     "sudo",
+    "tailscale",
     "update",
     "auto-upgrade",
 ];

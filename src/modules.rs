@@ -32,6 +32,7 @@ mod python;
 mod shell_name;
 mod spacer;
 mod sudo;
+mod tailscale;
 mod text;
 mod time;
 mod unknown;
@@ -64,6 +65,7 @@ pub use readonly::{ReadOnly, ReadOnlyScheme};
 pub use shell_name::{ShellName, ShellScheme};
 pub use spacer::{Spacer, SpacerScheme};
 pub use sudo::{Sudo, SudoLookup, SudoScheme};
+pub use tailscale::{Tailscale, TailscaleLookup, TailscaleScheme, TailscaleState, TailscaleStatus};
 pub use text::Text;
 pub use time::{Time, TimeScheme};
 pub use unknown::{Unknown, UnknownScheme};
@@ -120,6 +122,7 @@ pub fn run_refresh(kind: &str, source: &str) -> bool {
         UsageLookup::KIND => refresh_from_json::<UsageLookup>(source),
         PythonVersion::KIND => refresh_from_json::<PythonVersion>(source),
         SudoLookup::KIND => refresh_from_json::<SudoLookup>(source),
+        TailscaleLookup::KIND => refresh_from_json::<TailscaleLookup>(source),
         KubernetesLookup::KIND => refresh_from_json::<KubernetesLookup>(source),
         UpdateLookup::KIND => refresh_from_json::<UpdateLookup>(source),
         AutoUpgrade::KIND => refresh_from_json::<AutoUpgrade>(source),

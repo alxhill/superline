@@ -370,6 +370,12 @@ const VERSION: &[OptionSpec] = &[boolean(
     "Show the pinned version after the icon.",
 )];
 
+const TAILSCALE: &[OptionSpec] = &[boolean(
+    "hover",
+    true,
+    "Hovering over the dot in iTerm2 shows the tailnet, MagicDNS name and IP.",
+)];
+
 const JAVA: &[OptionSpec] = &[
     boolean("version", true, "Show the major Java version."),
     boolean(
@@ -716,6 +722,11 @@ pub const WIDGETS: &[WidgetSpec] = &[
         "sudo",
         "Marker while sudo credentials are cached.",
         Shape::Unit,
+    ),
+    widget(
+        "tailscale",
+        "This machine's Tailscale name and connection status.",
+        Shape::Object(TAILSCALE),
     ),
     widget("time", "The current time.", Shape::Object(TIME)),
     widget("text", "Literal text.", Shape::Value(&TEXT_VALUE)),

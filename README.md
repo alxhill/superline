@@ -405,6 +405,25 @@ context.
 The default label is `󱃾 context` or `󱃾 context (namespace)`, using the Nerd Font `nf-md-kubernetes` glyph (U+F10FE).
 Set `modules.kubernetes.icon` in a custom theme to change the marker or set it to an empty string to hide it.
 
+#### tailscale
+
+This machine's name in your tailnet (the first label of its MagicDNS name), followed by a dot coloured by the
+connection: green when connected, yellow while connecting or when it needs to log in or be approved, and red when
+Tailscale is stopped or `tailscaled` is not running. In iTerm2, hovering over the dot shows the tailnet, the full
+MagicDNS name and the Tailscale IP; set `hover` to `false` to leave that out.
+
+The status is read with `tailscale status --json` (or the CLI inside `/Applications/Tailscale.app` on macOS when
+`tailscale` is not on `PATH`) in the background and cached for five seconds, so `tailscale up` and `tailscale down`
+show within a few prompts. The widget is hidden when Tailscale is not installed.
+
+```json
+"tailscale"
+```
+
+The theme's `modules.tailscale` takes `fg` and `bg` for the segment, `connected_fg`, `connecting_fg`,
+`disconnected_fg` and `needs_login_fg` for the dot, and `icon` (`nf-md-vpn`, U+F0582) and `status_icon` (`●`);
+set either icon to `""` to hide it.
+
 #### time
 
 The current time. `format` is a [strftime](https://docs.rs/chrono/latest/chrono/format/strftime/index.html)

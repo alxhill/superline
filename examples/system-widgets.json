@@ -11,6 +11,7 @@
         "hostname",
         "local_ip",
         "kubernetes",
+        "tailscale",
         { "text": "all widgets" }
       ],
       "right": [

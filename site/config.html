@@ -189,6 +189,7 @@
       <a href="#battery"><code>battery</code></a>
       <a href="#sudo"><code>sudo</code></a>
       <a href="#kubernetes"><code>kubernetes</code></a>
+      <a href="#tailscale"><code>tailscale</code></a>
       <p class="toc-title">Reference</p>
       <a href="#themes">Themes</a>
       <a href="#colors">Colors</a>
@@ -1517,6 +1518,35 @@
     <table class="opts"><thead><tr><th>Property</th><th>Type</th><th>Styles</th><th>If unset</th></tr></thead><tbody><tr><td><code>fg</code></td><td>color</td><td>Context and namespace.</td><td><code>defaults.fg</code></td></tr><tr><td><code>bg</code></td><td>color</td><td>Segment background.</td><td><code>defaults.bg</code></td></tr><tr><td><code>icon</code></td><td>string</td><td>Icon before the context; "" hides it.</td><td>U+F10FE</td></tr></tbody></table>
   </details><!-- /theme -->
 <pre class="json"><code><span class="s">"kubernetes"</span></code></pre>
+      </section>
+
+      <section id="tailscale" class="component">
+        <h3><code>tailscale</code></h3>
+        <p>
+          This machine's name in your tailnet, followed by a dot showing whether it is connected: green when
+          connected, yellow while connecting or when it needs to log in, and red when Tailscale is stopped or not
+          running. In iTerm2, hovering over the dot shows the tailnet, the full MagicDNS name and the Tailscale IP.
+          The status comes from <code>tailscale status</code> (or the CLI inside the macOS app), which runs in the
+          background and is cached for five seconds, so a <code>tailscale up</code> or <code>down</code> shows within
+          a few prompts. Hidden when Tailscale is not installed.
+        </p>
+        <table class="opts">
+          <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>hover</code></td><td>boolean</td><td><code>true</code></td><td>Hovering over the dot in iTerm2 describes the connection.</td></tr>
+          </tbody>
+        </table>
+        <details class="theme-opts" data-theme="tailscale">
+    <summary>Theme options <code>modules.tailscale</code></summary>
+    <table class="opts"><thead><tr><th>Property</th><th>Type</th><th>Styles</th><th>If unset</th></tr></thead><tbody><tr><td><code>fg</code></td><td>color</td><td>The machine name.</td><td><code>defaults.fg</code></td></tr><tr><td><code>bg</code></td><td>color</td><td>Segment background.</td><td><code>defaults.bg</code></td></tr><tr><td><code>connected_fg</code></td><td>color</td><td>Status dot while connected.</td><td><code>"light_green"</code></td></tr><tr><td><code>connecting_fg</code></td><td>color</td><td>Status dot while connecting.</td><td><code>"light_yellow"</code></td></tr><tr><td><code>disconnected_fg</code></td><td>color</td><td>Status dot while stopped or tailscaled is not running.</td><td><code>"light_red"</code></td></tr><tr><td><code>needs_login_fg</code></td><td>color</td><td>Status dot when logged out or awaiting admin approval.</td><td><code>"light_yellow"</code></td></tr><tr><td><code>icon</code></td><td>string</td><td>Icon before the name; "" hides it.</td><td>U+F0582</td></tr><tr><td><code>status_icon</code></td><td>string</td><td>The status dot; "" hides it.</td><td><code>"●"</code></td></tr></tbody></table>
+  </details><!-- /theme -->
+        <div class="examples">
+          <div class="example" data-example="tailscale/minimal">
+  <div class="ex-label">Minimal</div>
+  <figure class="term shot"><img src="img/config/tailscale-minimal.png" width="171" height="48" loading="lazy" alt="The tailscale example: Minimal."></figure>
+  <pre class="json"><code><span class="s">"tailscale"</span></code></pre>
+</div><!-- /example -->
+        </div>
       </section>
 
       <h2 class="group" id="themes">Themes</h2>
