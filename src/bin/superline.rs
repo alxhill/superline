@@ -238,8 +238,9 @@ enum PowerlineArgs {
     Install(InstallArgs),
     /// Edit the config in an interactive editor with a live prompt preview.
     Config(ConfigArgs),
-    /// Remove all cached data (git status, PR lookups, AI usage, sudo and
-    /// update checks) so the next prompt starts from a cold cache.
+    /// Remove all cached data (git status, PR lookups, AI usage, sudo,
+    /// Tailscale and update checks) so the next prompt starts from a cold
+    /// cache.
     ClearCaches,
     /// Replace this binary with the latest release's prebuilt one.
     #[command(visible_alias = "update")]

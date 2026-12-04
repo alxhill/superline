@@ -46,6 +46,13 @@
   },
   "python": "3.12.4",
   "kubernetes": { "name": "prod", "namespace": "web" },
+  "tailscale": {
+    "state": "connected",
+    "name": "devbox",
+    "dns_name": "devbox.example.ts.net",
+    "ip": "100.64.0.1",
+    "tailnet": "example.com"
+  },
   "usage": {
     "claude": {
       "session": 38.0,

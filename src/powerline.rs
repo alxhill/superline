@@ -15,8 +15,8 @@ use crate::modules::{
     Battery, Cargo, ClaudeAgent, ClaudeCache, ClaudeContext, ClaudeCost, ClaudeDuration,
     ClaudeModel, ClaudeSession, ClaudeVim, Cmd, Cwd, DefaultPadding, Diff, ErrorMessage, Git,
     GitRemote, Hostname, Java, Jobs, Kubernetes, LastCmdDuration, LocalIp, MemoryUsage, Module,
-    Node, Os, Pr, PrChecks, PrDiff, Python, ReadOnly, ShellName, Spacer, Sudo, Text, Time, Unknown,
-    Usage, UsageWindows, Username,
+    Node, Os, Pr, PrChecks, PrDiff, Python, ReadOnly, ShellName, Spacer, Sudo, Tailscale, Text,
+    Time, Unknown, Usage, UsageWindows, Username,
 };
 use crate::terminal::*;
 use crate::themes::{CompleteTheme, DefaultColors};
@@ -527,8 +527,28 @@ impl Powerline {
         style: Style,
         markers: impl IntoIterator<Item = Marker<'a>>,
     ) {
-        let mut visible_width = label.width();
-        let mut seg = Hyperlink { url, label }.to_string();
+        let seg = Hyperlink { url, label }.to_string();
+        self.push_marked_segment(seg, label.width(), style, markers);
+    }
+
+    /// Adds a segment of `label` followed by coloured marker glyphs on its
+    /// background, as [`Self::add_hyperlink_segment`] does without the link.
+    pub fn add_marked_segment<'a>(
+        &mut self,
+        label: &str,
+        style: Style,
+        markers: impl IntoIterator<Item = Marker<'a>>,
+    ) {
+        self.push_marked_segment(label.to_string(), label.width(), style, markers);
+    }
+
+    fn push_marked_segment<'a>(
+        &mut self,
+        mut seg: String,
+        mut visible_width: usize,
+        style: Style,
+        markers: impl IntoIterator<Item = Marker<'a>>,
+    ) {
         for Marker { glyph, color, note } in markers {
             let cells = glyph.width();
             // separating space + the glyph itself
@@ -646,6 +666,9 @@ impl Powerline {
                     self.add_module(MemoryUsage::<T>::new(*threshold))
                 }
                 LineSegment::Sudo => self.add_module(Sudo::<T>::new()),
+                LineSegment::Tailscale { hover } => {
+                    self.add_module(Tailscale::<T>::new(*hover && runtime_data.hover_text()))
+                }
                 LineSegment::Kubernetes => self.add_module(Kubernetes::<T>::new()),
                 LineSegment::Shell => {
                     self.add_module(ShellName::<T>::new(runtime_data.shell_name()))
@@ -925,6 +948,7 @@ probe_schemes!(
     crate::modules::ShellScheme,
     crate::modules::SpacerScheme,
     crate::modules::SudoScheme,
+    crate::modules::TailscaleScheme,
     crate::modules::TimeScheme,
     crate::modules::UnknownScheme,
     crate::modules::UsageScheme,

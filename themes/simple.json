@@ -48,6 +48,7 @@
     "local_ip": { "fg": 250, "bg": 238 },
     "battery": { "fg": 15, "bg": 161 },
     "sudo": { "fg": 15, "bg": 31 },
+    "tailscale": { "fg": 15, "bg": 240, "connected_fg": 40, "connecting_fg": 178, "disconnected_fg": 161, "needs_login_fg": 178 },
     "update": { "fg": 15, "bg": 31 },
     "error": { "fg": 15, "bg": 161 },
     "unknown": { "fg": 15, "bg": 161 },

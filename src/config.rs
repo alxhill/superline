@@ -304,6 +304,15 @@ pub enum LineSegment {
     },
     Os,
     Sudo,
+    /// This machine's Tailscale name and a dot showing whether it is
+    /// connected.
+    Tailscale {
+        /// Hovering over the dot in iTerm2 describes the connection: the
+        /// tailnet, the full MagicDNS name and the Tailscale IP. On by
+        /// default.
+        #[serde(default = "default_true")]
+        hover: bool,
+    },
     Shell,
     Time {
         format: Option<String>,
@@ -535,6 +544,10 @@ enum KnownLineSegment {
     },
     Os,
     Sudo,
+    Tailscale {
+        #[serde(default = "default_true")]
+        hover: bool,
+    },
     Shell,
     Time {
         format: Option<String>,
@@ -677,6 +690,7 @@ impl From<KnownLineSegment> for LineSegment {
             KnownLineSegment::MemoryUsage { threshold } => LineSegment::MemoryUsage { threshold },
             KnownLineSegment::Os => LineSegment::Os,
             KnownLineSegment::Sudo => LineSegment::Sudo,
+            KnownLineSegment::Tailscale { hover } => LineSegment::Tailscale { hover },
             KnownLineSegment::Shell => LineSegment::Shell,
             KnownLineSegment::Time { format } => LineSegment::Time { format },
             KnownLineSegment::Text(text) => LineSegment::Text(text),
@@ -836,6 +850,7 @@ pub(crate) const KNOWN_SEGMENT_NAMES: &[&str] = &[
     "memory_usage",
     "os",
     "sudo",
+    "tailscale",
     "shell",
     "time",
     "text",
@@ -1069,7 +1084,11 @@ impl Default for Config {
                             width: DEFAULT_METER_WIDTH,
                         },
                     ]),
-                    right: Some(widgets(vec![LineSegment::Sudo, LineSegment::Battery])),
+                    right: Some(widgets(vec![
+                        LineSegment::Sudo,
+                        LineSegment::Tailscale { hover: true },
+                        LineSegment::Battery,
+                    ])),
                 },
                 CommandLine {
                     left: widgets(vec![

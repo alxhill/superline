@@ -1,5 +1,12 @@
 {
   "clock": "2026-01-01T09:41:00Z",
+  "tailscale": {
+    "state": "connected",
+    "name": "devbox",
+    "dns_name": "devbox.example.ts.net",
+    "ip": "100.64.0.1",
+    "tailnet": "example.com"
+  },
   "pr": {
     "feat/usage-sparklines": {
       "number": 142,

@@ -14,7 +14,7 @@ use crate::modules::{
     ErrorMessageScheme, ExitCodeScheme, GitScheme, HostScheme, JavaScheme, JobsScheme,
     KubernetesScheme, LastCmdDurationScheme, LocalIpScheme, MemoryUsageScheme, NodeScheme, OsKind,
     OsScheme, PrScheme, PythonScheme, ReadOnlyScheme, ShellScheme, SpacerScheme, SudoScheme,
-    TimeScheme, UnknownScheme, UsageScheme, UserScheme,
+    TailscaleScheme, TimeScheme, UnknownScheme, UsageScheme, UserScheme,
 };
 use crate::themes::{bundled_theme, theme_path, CompleteTheme, DefaultColors, RAINBOW};
 use crate::update::UpdateScheme;
@@ -693,6 +693,40 @@ impl JobsScheme for CustomTheme {
     color_from_json!(jobs_fg, jobs, fg, default_fg);
 
     icon_from_json!(jobs_symbol, jobs, icon, JOBS_ICON);
+}
+
+impl TailscaleScheme for CustomTheme {
+    color_from_json!(tailscale_bg, tailscale, bg, default_bg);
+    color_from_json!(tailscale_fg, tailscale, fg, default_fg);
+
+    icon_from_json!(tailscale_icon, tailscale, icon, TAILSCALE_ICON);
+    icon_from_json!(
+        tailscale_status_icon,
+        tailscale,
+        status_icon,
+        TAILSCALE_STATUS_ICON
+    );
+
+    fn tailscale_connected_fg() -> Color {
+        Self::tailscale_state_fg("connected_fg", Self::TAILSCALE_CONNECTED_FG)
+    }
+    fn tailscale_connecting_fg() -> Color {
+        Self::tailscale_state_fg("connecting_fg", Self::TAILSCALE_CONNECTING_FG)
+    }
+    fn tailscale_disconnected_fg() -> Color {
+        Self::tailscale_state_fg("disconnected_fg", Self::TAILSCALE_DISCONNECTED_FG)
+    }
+    fn tailscale_needs_login_fg() -> Color {
+        Self::tailscale_state_fg("needs_login_fg", Self::TAILSCALE_NEEDS_LOGIN_FG)
+    }
+}
+
+impl CustomTheme {
+    fn tailscale_state_fg(property: &str, default: Color) -> Color {
+        Self::get_color("tailscale", property)
+            .unwrap_or(default)
+            .with_attrs(Self::get_text_attrs(&["tailscale"], property))
+    }
 }
 
 impl KubernetesScheme for CustomTheme {

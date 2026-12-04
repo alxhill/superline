@@ -8,7 +8,7 @@ use crate::modules::{
     ErrorMessageScheme, ExitCodeScheme, GitScheme, HostScheme, JavaScheme, JobsScheme,
     KubernetesScheme, LastCmdDurationScheme, LocalIpScheme, MemoryUsageScheme, NodeScheme,
     OsScheme, PrScheme, PythonScheme, ReadOnlyScheme, ShellScheme, SpacerScheme, SudoScheme,
-    TimeScheme, UnknownScheme, UsageScheme, UserScheme,
+    TailscaleScheme, TimeScheme, UnknownScheme, UsageScheme, UserScheme,
 };
 use crate::update::UpdateScheme;
 use std::path::{Path, PathBuf};
@@ -89,6 +89,7 @@ pub trait CompleteTheme:
     + OsScheme
     + MemoryUsageScheme
     + SudoScheme
+    + TailscaleScheme
     + ShellScheme
     + UserScheme
     + CargoScheme

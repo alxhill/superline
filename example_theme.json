@@ -74,6 +74,16 @@
       "bg": "dark_grey",
       "fg": "white"
     },
+    "tailscale": {
+      "fg": "white",
+      "bg": "mid_grey",
+      "connected_fg": "light_green",
+      "connecting_fg": "light_yellow",
+      "disconnected_fg": "light_red",
+      "needs_login_fg": "light_yellow",
+      "icon": "󰖂",
+      "status_icon": "●"
+    },
     "memory_usage": {
       "bg": "warning_red",
       "fg": "white"

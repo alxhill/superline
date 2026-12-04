@@ -70,6 +70,7 @@ address), which hides the widget.
 | `python` | `python` | the version, `"3.12.4"` |
 | `kubernetes` | `kubernetes` | `{"name": "prod", "namespace": "web"}`, or `null` for no current context |
 | `sudo` | `sudo` | `true` when credentials are cached |
+| `tailscale` | `tailscale` | `{"state": "connected", "name": "devbox", "dns_name": "devbox.example.ts.net", "ip": "100.64.0.1", "tailnet": "example.com"}`; the state is `connected`, `connecting`, `disconnected` or `needs_login`, and the other fields are optional |
 | `update` | the update notice | `{"version": "v1.2.3", "url": "..."}` |
 | `auto-upgrade` | the auto-upgrade notice | see `AutoUpgradeOutcome` in `src/upgrade.rs` |
 

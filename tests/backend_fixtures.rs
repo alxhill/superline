@@ -223,6 +223,28 @@ fn repository_lookups_come_from_fixtures() {
 }
 
 #[test]
+fn tailscale_status_comes_from_fixtures() {
+    let scratch = Scratch::new("tailscale", "main");
+    let connected = scratch.prompt(
+        json!(["tailscale"]),
+        &json!({ "tailscale": { "state": "connected", "name": "devbox", "ip": "100.64.0.1" } }),
+    );
+    assert_contains(&connected, &["devbox", "●"]);
+    let disconnected = scratch.prompt(
+        json!(["tailscale"]),
+        &json!({ "tailscale": { "state": "disconnected" } }),
+    );
+    assert!(disconnected.contains('●'), "{disconnected:?}");
+    assert!(!disconnected.contains("devbox"), "{disconnected:?}");
+    let missing = scratch.prompt(
+        json!(["tailscale"]),
+        &json!({ "tailscale": { "$lookup": "unavailable" } }),
+    );
+    assert!(!missing.contains('●'), "{missing:?}");
+    assert_no_cache(&scratch);
+}
+
+#[test]
 fn usage_is_keyed_by_provider_and_pinned_to_the_clock() {
     let scratch = Scratch::new("usage", "main");
     let prompt = scratch.prompt(
@@ -326,7 +348,7 @@ fn the_example_fixtures_parse() {
         json!([
             "user", "hostname", "os", "local_ip", "battery", "memory_usage", "time",
             "read_only", "sudo", "git", "git_remote", "diff", "pr", "pr_checks", "pr_diff",
-            "python", "kubernetes",
+            "python", "kubernetes", "tailscale",
             { "ai_usage": { "provider": "claude" } },
             { "ai_usage": { "provider": "codex" } }
         ]),

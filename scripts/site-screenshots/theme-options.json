@@ -308,6 +308,18 @@
       ["icon", "string", "Icon before the context; \"\" hides it.", "U+F10FE"]
     ]
   },
+  "tailscale": {
+    "properties": [
+      ["fg", "color", "The machine name.", "defaults.fg"],
+      ["bg", "color", "Segment background.", "defaults.bg"],
+      ["connected_fg", "color", "Status dot while connected.", "\"light_green\""],
+      ["connecting_fg", "color", "Status dot while connecting.", "\"light_yellow\""],
+      ["disconnected_fg", "color", "Status dot while stopped or tailscaled is not running.", "\"light_red\""],
+      ["needs_login_fg", "color", "Status dot when logged out or awaiting admin approval.", "\"light_yellow\""],
+      ["icon", "string", "Icon before the name; \"\" hides it.", "U+F0582"],
+      ["status_icon", "string", "The status dot; \"\" hides it.", "\"●\""]
+    ]
+  },
   "spacer": {
     "properties": [
       ["fg", "color", "Unused by the blank segment, but accepted.", "defaults.fg"],

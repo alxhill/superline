@@ -337,6 +337,27 @@ const TEXT_COLORS: &[TextColor] = &[
     ("battery", "fg", <T as BatteryScheme>::battery_fg),
     ("sudo", "fg", <T as SudoScheme>::sudo_fg),
     ("kubernetes", "fg", <T as KubernetesScheme>::kubernetes_fg),
+    ("tailscale", "fg", <T as TailscaleScheme>::tailscale_fg),
+    (
+        "tailscale",
+        "connected_fg",
+        <T as TailscaleScheme>::tailscale_connected_fg,
+    ),
+    (
+        "tailscale",
+        "connecting_fg",
+        <T as TailscaleScheme>::tailscale_connecting_fg,
+    ),
+    (
+        "tailscale",
+        "disconnected_fg",
+        <T as TailscaleScheme>::tailscale_disconnected_fg,
+    ),
+    (
+        "tailscale",
+        "needs_login_fg",
+        <T as TailscaleScheme>::tailscale_needs_login_fg,
+    ),
     ("spacer", "fg", <T as SpacerScheme>::color_fg),
     ("update", "fg", <T as UpdateScheme>::update_fg),
     ("error", "fg", <T as ErrorMessageScheme>::error_message_fg),

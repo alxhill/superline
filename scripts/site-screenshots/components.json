@@ -1040,6 +1040,19 @@
       }
     ]
   },
+  "tailscale": {
+    "variants": [
+      {
+        "name": "minimal",
+        "label": "Minimal",
+        "row": {
+          "left": [
+            "tailscale"
+          ]
+        }
+      }
+    ]
+  },
   "time": {
     "variants": [
       {
